@@ -8,7 +8,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
 
-const DATA_DIR = path.join(__dirname, 'data');
+const BUNDLED_DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? path.join('/tmp', 'manggaceria-data') : BUNDLED_DATA_DIR;
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
@@ -22,10 +23,14 @@ function ensureDataFiles() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(PRODUCTS_FILE)) {
-    fs.writeFileSync(PRODUCTS_FILE, '[]', 'utf8');
+    const bundledProducts = path.join(BUNDLED_DATA_DIR, 'products.json');
+    const initialProducts = fs.existsSync(bundledProducts) ? fs.readFileSync(bundledProducts, 'utf8') : '[]';
+    fs.writeFileSync(PRODUCTS_FILE, initialProducts, 'utf8');
   }
   if (!fs.existsSync(ORDERS_FILE)) {
-    fs.writeFileSync(ORDERS_FILE, '[]', 'utf8');
+    const bundledOrders = path.join(BUNDLED_DATA_DIR, 'orders.json');
+    const initialOrders = fs.existsSync(bundledOrders) ? fs.readFileSync(bundledOrders, 'utf8') : '[]';
+    fs.writeFileSync(ORDERS_FILE, initialOrders, 'utf8');
   }
 }
 
@@ -334,6 +339,10 @@ app.patch('/api/orders/:code/status', (req, res) => {
   }
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server is running on http://${HOST}:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server is running on http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
