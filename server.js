@@ -12,10 +12,24 @@ const BUNDLED_DATA_DIR = path.join(__dirname, 'data');
 const DATA_DIR = process.env.VERCEL ? path.join('/tmp', 'manggaceria-data') : BUNDLED_DATA_DIR;
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 app.use(cors());
 app.use(bodyParser.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(PUBLIC_DIR));
+
+// Rute halaman utama ke public/index.html
+app.get('/', (req, res) => {
+  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  const rootIndexPath = path.join(__dirname, 'index.html');
+  if (fs.existsSync(rootIndexPath)) {
+    return res.sendFile(rootIndexPath);
+  }
+  return res.status(404).send('index.html tidak ditemukan.');
+});
 
 // Ensure data directory and files exist
 function ensureDataFiles() {

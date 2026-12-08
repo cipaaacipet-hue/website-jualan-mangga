@@ -14,7 +14,11 @@
     "image": "/images/manisan-basah.jpg",
     "shortDesc": "Potongan mangga mengkal renyah direndam sirup gula murni, manis segar tanpa pemanis buatan.",
     "description": "Dibuat dari mangga indramayu mengkal pilihan yang dipotong rapi dan direndam dalam larutan gula pasir asli serta sedikit jeruk nipis. Teksturnya tetap renyah, manisnya pas, dan sangat nikmat disajikan dingin.",
-    "options": ["Original Manis", "Manis Sedikit Pedas", "Ekstra Dingin"]
+    "options": [
+      "Original Manis",
+      "Manis Sedikit Pedas",
+      "Ekstra Dingin"
+    ]
   },
   {
     "id": 2,
@@ -31,7 +35,10 @@
     "image": "/images/manisan-kering.jpg",
     "shortDesc": "Mangga pilihan yang dikeringkan alami dengan taburan gula halus, kenyal dan tahan lama.",
     "description": "Camilan manis-asam khas nusantara bertekstur kenyal dari buah mangga matang sebagian yang dijemur higienis. Praktis dibawa bepergian, tanpa pengawet, dan cocok sebagai oleh-oleh.",
-    "options": ["Original Gula", "Tabur Cabai Ringan"]
+    "options": [
+      "Original Gula",
+      "Tabur Cabai Ringan"
+    ]
   },
   {
     "id": 3,
@@ -48,7 +55,11 @@
     "image": "/images/asinan-mangga.jpg",
     "shortDesc": "Irisan mangga muda renyah dengan kuah cabai merah segar, cuka apel, dan taburan kacang tanah.",
     "description": "Perpaduan segar antara mangga muda yang garing dengan kuah asinan racikan cabai merah segar, ebi sangrai pilihan, perasan jeruk nipis, dan kacang tanah goreng renyah. Bikin melek di siang hari!",
-    "options": ["Tidak Pedas", "Pedas Sedang", "Pedas Nampol"]
+    "options": [
+      "Tidak Pedas",
+      "Pedas Sedang",
+      "Pedas Nampol"
+    ]
   },
   {
     "id": 4,
@@ -61,11 +72,15 @@
     "originalPrice": 24000,
     "stock": 16,
     "sold": 76,
-    "rating": 5.0,
+    "rating": 5,
     "image": "/images/asinan-mangga.jpg",
     "shortDesc": "Asinan mangga segar dengan tambahan plum kiamboy & jeruk sonkit yang wangi asam manis.",
     "description": "Varian premium asinan mangga dengan kuah bening kemerahan yang diperkaya rasa asam-asin-manis dari buah kiamboy dan perasan jeruk sonkit segar. Aromanya harum dan rasanya sangat menyegarkan.",
-    "options": ["Sedang", "Pedas Segar", "Tanpa Cabai"]
+    "options": [
+      "Sedang",
+      "Pedas Segar",
+      "Tanpa Cabai"
+    ]
   },
   {
     "id": 5,
@@ -82,7 +97,10 @@
     "image": "/images/mangga-segar.jpg",
     "shortDesc": "Mangga Harum Manis matang pohon pilihan, daging tebal, berserat halus, dan sangat manis.",
     "description": "Dipetik langsung dari kebun mitra saat matang optimal. Daging buah kuning oranye tebal, aromanya wangi khas harum manis, dan rasanya manis legit. Cocok dimakan langsung atau dibuat jus segar.",
-    "options": ["Matang Siap Santap", "Mengkal (Tahan 3-4 Hari)"]
+    "options": [
+      "Matang Siap Santap",
+      "Mengkal (Tahan 3-4 Hari)"
+    ]
   },
   {
     "id": 6,
@@ -93,12 +111,16 @@
     "weight": "350 gram",
     "price": 17000,
     "originalPrice": 20000,
-    "stock": 22,
-    "sold": 109,
+    "stock": 21,
+    "sold": 110,
     "rating": 4.8,
     "image": "/images/mangga-muda-rujak.jpg",
     "shortDesc": "Mangga muda kupas segar siap santap lengkap dengan sambal rujak gula aren kacang sangrai.",
     "description": "Praktis tanpa perlu mengupas! Berisi potongan mangga muda mengkal yang renyah dan segar, dikemas higienis bersama cocolan bumbu rujak gula aren kental dengan kacang sangrai.",
-    "options": ["Bumbu Tidak Pedas", "Bumbu Pedas Sedang", "Bumbu Ekstra Pedas"]
+    "options": [
+      "Bumbu Tidak Pedas",
+      "Bumbu Pedas Sedang",
+      "Bumbu Ekstra Pedas"
+    ]
   }
 ]
