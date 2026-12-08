@@ -1,0 +1,33 @@
+[
+  {
+    "orderCode": "MNG-20261204-001",
+    "customerName": "Nadia Putri",
+    "phone": "081234567890",
+    "address": "Jl. Melati Pastel No. 14, Bandung",
+    "paymentMethod": "QRIS",
+    "note": "Tolong kuah asinannya dipisah ya kak",
+    "items": [
+      {
+        "productId": 3,
+        "name": "Asinan Mangga Kuah Pedas Segar",
+        "option": "Pedas Sedang",
+        "price": 16000,
+        "qty": 2,
+        "subtotal": 32000
+      },
+      {
+        "productId": 1,
+        "name": "Manisan Mangga Basah Klasik",
+        "option": "Original Manis",
+        "price": 15000,
+        "qty": 1,
+        "subtotal": 15000
+      }
+    ],
+    "subtotal": 47000,
+    "shippingFee": 8000,
+    "total": 55000,
+    "status": "Dikirim",
+    "createdAt": "2026-12-04T05:30:00.000Z"
+  }
+]
