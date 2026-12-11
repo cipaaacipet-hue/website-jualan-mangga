@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halaman Admin — ManggaCeria</title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="/" class="brand">
+                <span class="brand-mark">M</span>
+                <span class="brand-name">ManggaCeria Admin</span>
+            </a>
+            <nav class="nav-links" aria-label="Navigasi Admin">
+                <a href="/">Kembali ke Toko</a>
+                <a href="#kelola-pesanan" class="active">Kelola Pesanan</a>
+                <a href="#kelola-produk">Kelola Produk</a>
+            </nav>
+            <div class="topbar-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-admin">Refresh Data</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Halaman Admin</h2>
+                    <p>Kelola status pesanan (QRIS, Transfer Bank, COD) dan daftar produk katalog.</p>
+                </div>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-box">
+                    <span>Total Pesanan</span>
+                    <strong id="stat-total-orders">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Menunggu / Diproses</span>
+                    <strong id="stat-active-orders">0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Omzet Tercatat</span>
+                    <strong id="stat-revenue">Rp 0</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Jumlah Produk</span>
+                    <strong id="stat-products">0</strong>
+                </div>
+            </div>
+
+            <!-- Kelola Pesanan -->
+            <section id="kelola-pesanan" class="admin-card">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <div>
+                        <h3>Daftar &amp; Status Pesanan</h3>
+                        <p>Ubah status pembayaran dan pengiriman agar pembeli bisa melihat update saat melacak pesanan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Pembeli</th>
+                                <th>Metode Bayar</th>
+                                <th>Total</th>
+                                <th>Status Pembayaran</th>
+                                <th>Status Pesanan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Kelola Produk -->
+            <section id="kelola-produk" class="admin-card">
+                <div class="section-head" style="margin-bottom:14px;">
+                    <div>
+                        <h3>Kelola Produk Katalog</h3>
+                        <p>Tambah produk baru atau hapus produk dari katalog.</p>
+                    </div>
+                </div>
+
+                <form id="admin-add-product-form" class="admin-product-form">
+                    <input type="text" id="prod-name" class="input" placeholder="Nama produk" required />
+                    <select id="prod-category" class="input">
+                        <option value="Asinan Mangga">Asinan Mangga</option>
+                        <option value="Manisan Mangga">Manisan Mangga</option>
+                        <option value="Mangga Segar">Mangga Segar</option>
+                    </select>
+                    <input type="number" id="prod-price" class="input" placeholder="Harga (Rp)" min="1000" required />
+                    <button type="submit" class="btn btn-primary">+ Tambah Produk</button>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const fmtRp = (n) =>
+            new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(Number(n || 0));
+
+        let adminOrders = [];
+        let adminProducts = [];
+
+        function notify(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function renderStats() {
+            document.getElementById('stat-total-orders').textContent = String(adminOrders.length);
+            const activeCount = adminOrders.filter((o) => !String(o.orderStatus || '').toLowerCase().includes('selesai')).length;
+            document.getElementById('stat-active-orders').textContent = String(activeCount);
+            const rev = adminOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+            document.getElementById('stat-revenue').textContent = fmtRp(rev);
+            document.getElementById('stat-products').textContent = String(adminProducts.length);
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('admin-orders-tbody');
+            if (!adminOrders.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="muted">Belum ada pesanan.</td></tr>`;
+                return;
+            }
+
+            const payStatuses = [
+                'Menunggu Pembayaran / Verifikasi',
+                'Terverifikasi',
+                'Bayar Saat Terima',
+                'Lunas'
+            ];
+            const orderStatuses = [
+                'Menunggu Konfirmasi',
+                'Diproses',
+                'Dikirim',
+                'Selesai'
+            ];
+
+            tbody.innerHTML = adminOrders
+                .map(
+                    (o, idx) => `
+          <tr>
+            <td><strong>${o.code}</strong></td>
+            <td>${o.customerName}<br/><span class="muted">${o.phone}</span></td>
+            <td>${o.paymentMethod}</td>
+            <td><strong>${fmtRp(o.total)}</strong></td>
+            <td>
+              <select class="input" data-pay-select="${idx}">
+                ${payStatuses.map((ps) => `<option value="${ps}" ${o.paymentStatus === ps ? 'selected' : ''}>${ps}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <select class="input" data-ord-select="${idx}">
+                ${orderStatuses.map((os) => `<option value="${os}" ${o.orderStatus === os ? 'selected' : ''}>${os}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn-primary btn-sm" data-save-order="${idx}">Simpan</button>
+            </td>
+          </tr>
+        `
+                )
+                .join('');
+
+            tbody.querySelectorAll('[data-save-order]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const i = Number(btn.dataset.saveOrder);
+                    const order = adminOrders[i];
+                    const paymentStatus = tbody.querySelector(`[data-pay-select="${i}"]`).value;
+                    const orderStatus = tbody.querySelector(`[data-ord-select="${i}"]`).value;
+
+                    try {
+                        const res = await fetch(`/api/orders/${encodeURIComponent(order.code)}`, {
+                            method: 'PATCH',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ paymentStatus, orderStatus })
+                        });
+                        if (res.ok) {
+                            const updated = await res.json();
+                            adminOrders[i] = updated;
+                        } else {
+                            order.paymentStatus = paymentStatus;
+                            order.orderStatus = orderStatus;
+                        }
+                    } catch (_) {
+                        order.paymentStatus = paymentStatus;
+                        order.orderStatus = orderStatus;
+                    }
+
+                    renderStats();
+                    notify(`Status ${order.code} diperbarui`);
+                });
+            });
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('admin-products-tbody');
+            if (!adminProducts.length) {
+                tbody.innerHTML = `<tr><td colspan="4" class="muted">Belum ada produk.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = adminProducts
+                .map(
+                    (p) => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.category}</td>
+            <td>${fmtRp(p.price)}</td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" data-del-prod="${p.id}">Hapus</button>
+            </td>
+          </tr>
+        `
+                )
+                .join('');
+
+            tbody.querySelectorAll('[data-del-prod]').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.delProd;
+                    try {
+                        await fetch(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' });
+                    } catch (_) { }
+                    adminProducts = adminProducts.filter((item) => item.id !== id);
+                    renderAdminProducts();
+                    renderStats();
+                    notify('Produk dihapus');
+                });
+            });
+        }
+
+        async function loadAdminData() {
+            try {
+                const [oRes, pRes] = await Promise.all([fetch('/api/orders'), fetch('/api/products')]);
+                if (oRes.ok) adminOrders = await oRes.json();
+                if (pRes.ok) adminProducts = await pRes.json();
+            } catch (_) { }
+
+            renderStats();
+            renderAdminOrders();
+            renderAdminProducts();
+        }
+
+        document.getElementById('admin-add-product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const price = Number(document.getElementById('prod-price').value);
+            if (!name || !price) return;
+
+            let created = null;
+            try {
+                const res = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, category, price })
+                });
+                if (res.ok) created = await res.json();
+            } catch (_) { }
+
+            if (!created) {
+                created = { id: `prod-${Date.now()}`, name, category, price };
+            }
+
+            adminProducts.push(created);
+            renderAdminProducts();
+            renderStats();
+            e.target.reset();
+            notify('Produk ditambahkan');
+        });
+
+        document.getElementById('btn-refresh-admin').addEventListener('click', loadAdminData);
+        loadAdminData();
+    </script>
+</body>
+
+</html>

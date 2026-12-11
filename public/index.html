@@ -4,184 +4,308 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ManggaNusantara — Segar Langsung dari Kebun</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <title>ManggaCeria — Manisan, Asinan & Mangga Segar</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body>
-  <!-- Navbar -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="brand">
-        <span class="brand-icon">🥭</span>
-        <span>Mangga<strong>Nusantara</strong></span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">ManggaCeria</span>
       </a>
-      <nav class="nav-links">
+
+      <nav class="nav-links" aria-label="Menu Utama">
+        <a href="#beranda">Beranda</a>
         <a href="#katalog">Katalog</a>
         <a href="#keunggulan">Keunggulan</a>
-        <a href="#testimoni">Testimoni</a>
+        <a href="#ulasan">Ulasan</a>
+        <a href="#lacak-pesanan">Lacak Pesanan</a>
+        <a href="/admin.html" class="nav-admin">Halaman Admin</a>
       </nav>
-      <button class="cart-btn" id="openCartBtn" aria-label="Buka Keranjang">
-        🛒 <span class="cart-text">Keranjang</span>
-        <span class="cart-badge" id="cartCount">0</span>
-      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="btn-quick-track">Lacak</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-open-cart">
+          Keranjang (<span id="cart-count">0</span>)
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <span class="pill-badge">🌿 Panen Segar Setiap Pagi</span>
-        <h1>Manis Alami Mangga Pilihan Terbaik Nusantara</h1>
-        <p>Dipetik langsung saat matang pohon dari kebun Probolinggo, Indramayu, dan Cirebon. Garansi ganti baru jika
-          asam atau busuk di perjalanan.</p>
-        <div class="hero-actions">
-          <a href="#katalog" class="btn btn-primary">Pesan Sekarang</a>
-          <a href="#keunggulan" class="btn btn-outline">Lihat Garansi Kami</a>
-        </div>
-        <div class="hero-stats">
-          <div>
-            <strong>100%</strong>
-            <span>Matang Pohon</span>
-          </div>
-          <div>
-            <strong>24 Jam</strong>
-            <span>Pengiriman Cepat</span>
-          </div>
-          <div>
-            <strong>4.9 ★</strong>
-            <span>Rating Pelanggan</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-card">
-          <img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=80"
-            alt="Mangga Segar Matang Pohon" />
-          <div class="floating-tag">
-            <span>🔥 Best Seller Minggu Ini</span>
-            <strong>Harum Manis Super</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Katalog Produk -->
-  <section id="katalog" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Pilihan Varietas Mangga</h2>
-        <p>Pilih jenis mangga favoritmu, diatur sesuai tingkat kemanisan dan kebutuhan.</p>
-        <div class="filter-tabs" id="filterTabs">
-          <button class="tab active" data-filter="all">Semua</button>
-          <button class="tab" data-filter="bestseller">Best Seller</button>
-          <button class="tab" data-filter="paket">Paket Hemat</button>
-        </div>
-      </div>
-
-      <!-- Grid produk akan diisi otomatis dari API /products.json oleh app.js -->
-      <div class="product-grid" id="productGrid">
-        <div class="loading-state">Memuat katalog mangga segar...</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Keunggulan -->
-  <section id="keunggulan" class="section bg-soft">
-    <div class="container">
-      <div class="section-header">
-        <h2>Kenapa Belanja di Sini?</h2>
-        <p>Kualitas buah yang terjaga dari kebun hingga ke meja makan Anda.</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🌳</div>
-          <h3>Petik Matang Pohon</h3>
-          <p>Tidak menggunakan karbit paksa. Rasa manis dan aroma khas mangga keluar secara alami.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3>Garansi Ganti Baru</h3>
-          <p>Buah rusak atau terasa asam? Kirim foto/video unboxing dan kami ganti di pengiriman berikutnya.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📦</div>
-          <h3>Packing Kayu & Kardus Tebal</h3>
-          <p>Dilengkapi pelindung jaring buah (fruit foam) sehingga aman dikirim ke luar kota.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimoni -->
-  <section id="testimoni" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Kata Pelanggan Kami</h2>
-      </div>
-      <div class="features-grid">
-        <div class="testimonial-card">
-          <p>"Harum manisnya beneran legit dan dagingnya tebal banget, bijinya tipis. Anak-anak di rumah langsung habis
-            3 kg!"</p>
-          <strong>— Ibu Rina, Surabaya</strong>
-        </div>
-        <div class="testimonial-card">
-          <p>"Pesan paket hampers Gedong Gincu buat orang tua, packing rapi banget dan wanginya semerbak pas dibuka."
+  <main>
+    <!-- Hero Sederhana -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Mangga Pilihan Segar Setiap Hari</p>
+          <h1>Segarnya Mangga Pilihan, Manisan &amp; Asinannya Bikin Nagih!</h1>
+          <p class="hero-desc">
+            Tersedia aneka asinan mangga segar, manisan basah &amp; kering, serta mangga pilihan siap santap. Semua
+            metode pembayaran (QRIS, Transfer Bank, dan COD) dapat dilacak statusnya.
           </p>
-          <strong>— Dimas Pratama, Jakarta</strong>
+          <div class="hero-cta">
+            <a href="#katalog" class="btn btn-primary">Belanja Sekarang</a>
+            <a href="#lacak-pesanan" class="btn btn-outline">Lacak Pesanan</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>4.9 / 5</strong>
+              <span>Rating Pembeli</span>
+            </div>
+            <div>
+              <strong>700+</strong>
+              <span>Pesanan Terkirim</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Buah Pilihan</span>
+            </div>
+          </div>
         </div>
-        <div class="testimonial-card">
-          <p>"Admin responsif, pengiriman cepat, dan buahnya mulus tanpa memar. Bakal langganan tiap musim panen."</p>
-          <strong>— Sari Wijaya, Bandung</strong>
+        <div class="hero-media">
+          <img src="/images/hero-mangga.jpg" alt="Mangga segar dan aneka olahan ManggaCeria" />
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Katalog -->
+    <section id="katalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Katalog Manisan, Asinan &amp; Mangga Segar</h2>
+            <p>Pilih produk favoritmu dan atur varian rasa sesuai selera.</p>
+          </div>
+          <div class="catalog-controls">
+            <input type="search" id="search-product" class="input" placeholder="Cari asinan, manisan, mangga..."
+              aria-label="Cari produk" />
+          </div>
+        </div>
+
+        <div class="category-tabs" id="category-tabs">
+          <button type="button" class="tab-btn active" data-category="Semua Produk">Semua Produk</button>
+          <button type="button" class="tab-btn" data-category="Asinan Mangga">Asinan Mangga</button>
+          <button type="button" class="tab-btn" data-category="Manisan Mangga">Manisan Mangga</button>
+          <button type="button" class="tab-btn" data-category="Mangga Segar">Mangga Segar</button>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+
+        <div class="promo-banner">
+          <p><strong>Gratis Ongkir</strong> untuk minimal belanja <strong>Rp 55.000</strong> (otomatis dihitung saat
+            checkout).</p>
+          <a href="#lacak-pesanan" class="btn btn-outline btn-sm">Cek Status Pesanan</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kualitas Segar dari Kebun hingga Meja Makan</h2>
+            <p>Diproses higienis dengan bahan pilihan untuk menjaga rasa tetap segar.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Mangga Segar Pilihan</h3>
+            <p>Dipilih dari buah berkualitas dengan tingkat kematangan yang sesuai untuk tiap menu.</p>
+          </div>
+          <div class="info-card">
+            <h3>Rasa Pas &amp; Higienis</h3>
+            <p>Diolah bersih dengan racikan kuah, gula, dan bumbu yang seimbang tanpa berlebihan.</p>
+          </div>
+          <div class="info-card">
+            <h3>Pelacakan Transparan</h3>
+            <p>Pembayaran QRIS, Transfer Bank, maupun COD semuanya bisa dipantau statusnya.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan -->
+    <section id="ulasan" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ulasan Pelanggan</h2>
+            <p>Catatan singkat dari pembeli ManggaCeria.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <p class="quote">"Asinan mangganya segar banget, kuahnya pas dan kemasannya rapi."</p>
+            <strong>Salsa Amelia — Malang</strong>
+          </div>
+          <div class="info-card">
+            <p class="quote">"Bayar pakai QRIS dan Transfer Bank bisa dicek statusnya, jadi tenang nunggunya."</p>
+            <strong>Raka Pratama — Surabaya</strong>
+          </div>
+          <div class="info-card">
+            <p class="quote">"Mangga harum manisnya matang pas dan wangi. Pasti pesan lagi."</p>
+            <strong>Dina Lestari — Sidoarjo</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lacak Pesanan (QRIS, Transfer Bank, dan COD) -->
+    <section id="lacak-pesanan" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Lacak Pesanan Kamu</h2>
+            <p>Masukkan kode pesanan untuk melacak pesanan dengan metode <strong>QRIS</strong>, <strong>Transfer
+                Bank</strong>, maupun <strong>COD</strong>.</p>
+          </div>
+        </div>
+
+        <div class="track-layout">
+          <div class="track-card">
+            <form id="track-form" class="track-form">
+              <label for="track-code-input" class="sr-only">Kode Pesanan</label>
+              <input type="text" id="track-code-input" class="input" placeholder="Contoh: MNG-20261211-001" required />
+              <button type="submit" class="btn btn-primary">Lacak</button>
+            </form>
+            <div id="track-result" class="track-result">
+              <p class="muted">Masukkan kode pesanan atau klik salah satu pesanan terbaru di samping.</p>
+            </div>
+          </div>
+
+          <div class="recent-orders-card">
+            <h3>Pesanan Terbaru</h3>
+            <div id="recent-orders-list" class="recent-orders-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-grid">
       <div>
-        <h3>🥭 ManggaNusantara</h3>
-        <p>Menyajikan kesegaran mangga lokal kualitas ekspor langsung dari petani Indonesia.</p>
+        <strong>ManggaCeria</strong>
+        <p class="muted">Manisan, Asinan &amp; Mangga Segar Pilihan.</p>
       </div>
-      <p class="copyright">© 2026 ManggaNusantara. All rights reserved.</p>
+      <div>
+        <strong>Menu Cepat</strong>
+        <ul class="footer-links">
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#lacak-pesanan">Lacak Pesanan</a></li>
+          <li><a href="/admin.html">Halaman Admin</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Jam Operasional</strong>
+        <p class="muted">Senin – Minggu: 08.00 – 20.00 WIB</p>
+        <p class="muted">Dukungan: QRIS, Transfer Bank &amp; COD</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© 2026 ManggaCeria. Seluruh hak cipta dilindungi.</small>
     </div>
   </footer>
 
-  <!-- Drawer Keranjang & Checkout -->
-  <div class="cart-overlay" id="cartOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="cart-header">
-      <h3>Keranjang Belanja</h3>
-      <button class="close-btn" id="closeCartBtn">✕</button>
+  <!-- Modal Detail Produk -->
+  <div id="product-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="product-modal"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="product-modal" aria-label="Tutup">×</button>
+      <div id="product-modal-body"></div>
     </div>
+  </div>
 
-    <div class="cart-items" id="cartItems">
-      <p class="empty-cart">Keranjang masih kosong. Yuk pilih mangga dulu!</p>
-    </div>
-
-    <form class="checkout-form" id="checkoutForm">
-      <div class="cart-total">
-        <span>Total Pembayaran</span>
-        <strong id="cartTotal">Rp 0</strong>
+  <!-- Drawer Keranjang -->
+  <div id="cart-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="cart-backdrop"></div>
+    <aside class="drawer-panel" aria-label="Keranjang Belanja">
+      <div class="drawer-head">
+        <h3>Keranjang Belanja</h3>
+        <button type="button" class="modal-close" id="btn-close-cart" aria-label="Tutup Keranjang">×</button>
       </div>
-      <input type="text" id="customerName" placeholder="Nama Lengkap" required />
-      <input type="tel" id="customerPhone" placeholder="Nomor WhatsApp (cth: 0812...)" required />
-      <textarea id="customerAddress" rows="2" placeholder="Alamat Lengkap Pengiriman" required></textarea>
-      <button type="submit" class="btn btn-primary btn-full" id="submitOrderBtn">
-        Buat Pesanan Sekarang
-      </button>
-    </form>
-  </aside>
+      <div id="cart-items" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">Rp 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Ongkir</span>
+          <span id="cart-shipping">Rp 0</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total Bayar</span>
+          <strong id="cart-total">Rp 0</strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="btn-open-checkout">Lanjut ke Pemesanan</button>
+      </div>
+    </aside>
+  </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Modal Checkout -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="checkout-modal"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close-modal="checkout-modal" aria-label="Tutup">×</button>
+      <h3>Form Pemesanan</h3>
+      <form id="checkout-form" class="form-stack">
+        <div class="form-group">
+          <label for="customer-name">Nama Lengkap *</label>
+          <input type="text" id="customer-name" class="input" required placeholder="Nama penerima" />
+        </div>
+        <div class="form-group">
+          <label for="customer-phone">Nomor WhatsApp *</label>
+          <input type="tel" id="customer-phone" class="input" required placeholder="08xxxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label for="customer-address">Alamat Lengkap Pengiriman *</label>
+          <textarea id="customer-address" class="input" rows="2" required
+            placeholder="Jalan, nomor rumah, kelurahan, kota"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="payment-method">Metode Pembayaran *</label>
+          <select id="payment-method" class="input">
+            <option value="QRIS (Dana / OVO / GoPay / ShopeePay)">QRIS (Dana / OVO / GoPay / ShopeePay)</option>
+            <option value="Transfer Bank (BCA / BRI / Mandiri)">Transfer Bank (BCA / BRI / Mandiri)</option>
+            <option value="Bayar di Tempat (COD)">Bayar di Tempat (COD)</option>
+          </select>
+        </div>
+        <div id="payment-instruction" class="payment-box"></div>
+        <div class="form-group">
+          <label for="order-notes">Catatan Pesanan (Opsional)</label>
+          <input type="text" id="order-notes" class="input"
+            placeholder="Contoh: tingkat kepedasan atau patokan rumah" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">Rp 0</span>
+          </div>
+          <div class="summary-row">
+            <span>Ongkir</span>
+            <span id="checkout-shipping">Rp 0</span>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Bayar</span>
+            <strong id="checkout-total">Rp 0</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Konfirmasi Buat Pesanan</button>
+      </form>
+      <div id="checkout-success" class="checkout-success hidden"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="/app.js"></script>
 </body>
 

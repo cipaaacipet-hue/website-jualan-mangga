@@ -1,56 +1,68 @@
 [
   {
-    "orderCode": "MNG-20261204-001",
-    "customerName": "Nadia Putri",
+    "code": "MNG-20261211-001",
+    "customerName": "Rina Kusuma",
     "phone": "081234567890",
-    "address": "Jl. Melati Pastel No. 14, Bandung",
-    "paymentMethod": "QRIS",
-    "note": "Tolong kuah asinannya dipisah ya kak",
+    "address": "Jl. Melati No. 12, Malang",
+    "paymentMethod": "QRIS (Dana / OVO / GoPay / ShopeePay)",
+    "paymentStatus": "Menunggu Pembayaran / Verifikasi",
+    "orderStatus": "Diproses",
+    "notes": "Pisahkan sambal",
+    "subtotal": 33000,
+    "shipping": 0,
+    "total": 33000,
+    "createdAt": "2026-12-11T08:15:00.000Z",
     "items": [
       {
-        "productId": 3,
         "name": "Asinan Mangga Kuah Pedas Segar",
-        "option": "Pedas Sedang",
-        "price": 16000,
+        "variant": "Pedas Sedang",
         "qty": 2,
-        "subtotal": 32000
-      },
-      {
-        "productId": 1,
-        "name": "Manisan Mangga Basah Klasik",
-        "option": "Original Manis",
-        "price": 15000,
-        "qty": 1,
-        "subtotal": 15000
+        "price": 16500
       }
-    ],
-    "subtotal": 47000,
-    "shippingFee": 8000,
-    "total": 55000,
-    "status": "Dikirim",
-    "createdAt": "2026-12-04T05:30:00.000Z"
+    ]
   },
   {
-    "orderCode": "MNG-20261208-002",
-    "customerName": "mebi",
-    "phone": "0812345678",
-    "address": "wanarjak sidomuncul",
-    "paymentMethod": "COD",
-    "note": "",
+    "code": "MNG-20261211-002",
+    "customerName": "Dimas Pratama",
+    "phone": "085678901234",
+    "address": "Jl. Kenanga No. 45, Surabaya",
+    "paymentMethod": "Transfer Bank (BCA / BRI / Mandiri)",
+    "paymentStatus": "Terverifikasi",
+    "orderStatus": "Dikirim",
+    "notes": "",
+    "subtotal": 28500,
+    "shipping": 8000,
+    "total": 36500,
+    "createdAt": "2026-12-11T09:00:00.000Z",
     "items": [
       {
-        "productId": 6,
-        "name": "Mangga Muda Segar + Bumbu Rujak",
-        "option": "Bumbu Pedas Sedang",
-        "price": 17000,
+        "name": "Mangga Harum Manis Segar (1kg)",
+        "variant": "Matang Siap Santap",
         "qty": 1,
-        "subtotal": 17000
+        "price": 28500
       }
-    ],
-    "subtotal": 17000,
-    "shippingFee": 8000,
-    "total": 25000,
-    "status": "Diproses",
-    "createdAt": "2026-12-08T13:42:08.921Z"
+    ]
+  },
+  {
+    "code": "MNG-20261211-003",
+    "customerName": "Nadia Putri",
+    "phone": "087811223344",
+    "address": "Jl. Mawar No. 8, Sidoarjo",
+    "paymentMethod": "Bayar di Tempat (COD)",
+    "paymentStatus": "Bayar Saat Terima",
+    "orderStatus": "Selesai",
+    "notes": "Hubungi sebelum sampai",
+    "subtotal": 18000,
+    "shipping": 8000,
+    "total": 26000,
+    "createdAt": "2026-12-11T09:30:00.000Z",
+    "items": [
+      {
+        "name": "Manisan Mangga Basah Klasik",
+        "variant": "Original Manis",
+        "qty": 1,
+        "price": 18000
+      }
+    ]
   }
 ]

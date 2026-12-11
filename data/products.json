@@ -1,126 +1,93 @@
 [
   {
-    "id": 1,
-    "name": "Manisan Mangga Basah Klasik",
-    "category": "manisan",
-    "categoryLabel": "Manisan Mangga",
-    "badge": "Best Seller",
-    "weight": "300 gram",
-    "price": 15000,
-    "originalPrice": 18000,
-    "stock": 28,
-    "sold": 142,
-    "rating": 4.9,
-    "image": "/images/manisan-basah.jpg",
-    "shortDesc": "Potongan mangga mengkal renyah direndam sirup gula murni, manis segar tanpa pemanis buatan.",
-    "description": "Dibuat dari mangga indramayu mengkal pilihan yang dipotong rapi dan direndam dalam larutan gula pasir asli serta sedikit jeruk nipis. Teksturnya tetap renyah, manisnya pas, dan sangat nikmat disajikan dingin.",
-    "options": [
-      "Original Manis",
-      "Manis Sedikit Pedas",
-      "Ekstra Dingin"
-    ]
-  },
-  {
-    "id": 2,
-    "name": "Manisan Mangga Kering Gula",
-    "category": "manisan",
-    "categoryLabel": "Manisan Mangga",
-    "badge": "Favorit Cemilan",
-    "weight": "200 gram",
-    "price": 18000,
-    "originalPrice": 22000,
-    "stock": 20,
-    "sold": 98,
-    "rating": 4.8,
-    "image": "/images/manisan-kering.jpg",
-    "shortDesc": "Mangga pilihan yang dikeringkan alami dengan taburan gula halus, kenyal dan tahan lama.",
-    "description": "Camilan manis-asam khas nusantara bertekstur kenyal dari buah mangga matang sebagian yang dijemur higienis. Praktis dibawa bepergian, tanpa pengawet, dan cocok sebagai oleh-oleh.",
-    "options": [
-      "Original Gula",
-      "Tabur Cabai Ringan"
-    ]
-  },
-  {
-    "id": 3,
+    "id": "asinan-mangga-kuah-pedas-segar",
     "name": "Asinan Mangga Kuah Pedas Segar",
-    "category": "asinan",
-    "categoryLabel": "Asinan Mangga",
-    "badge": "Paling Laris",
-    "weight": "350 ml",
-    "price": 16000,
-    "originalPrice": 20000,
-    "stock": 25,
-    "sold": 187,
-    "rating": 4.9,
+    "category": "Asinan Mangga",
+    "badge": "Terlaris",
+    "price": 16500,
+    "rating": "4.9",
+    "sold": "320+ terjual",
     "image": "/images/asinan-mangga.jpg",
-    "shortDesc": "Irisan mangga muda renyah dengan kuah cabai merah segar, cuka apel, dan taburan kacang tanah.",
-    "description": "Perpaduan segar antara mangga muda yang garing dengan kuah asinan racikan cabai merah segar, ebi sangrai pilihan, perasan jeruk nipis, dan kacang tanah goreng renyah. Bikin melek di siang hari!",
-    "options": [
-      "Tidak Pedas",
+    "description": "Perpaduan segar mangga pilihan dengan kuah asam manis pedas yang pas di lidah.",
+    "variants": [
       "Pedas Sedang",
-      "Pedas Nampol"
+      "Ekstra Pedas",
+      "Tidak Pedas"
     ]
   },
   {
-    "id": 4,
-    "name": "Asinan Mangga Kiamboy Spesial",
-    "category": "asinan",
-    "categoryLabel": "Asinan Mangga",
-    "badge": "Menu Spesial",
-    "weight": "400 ml",
-    "price": 20000,
-    "originalPrice": 24000,
-    "stock": 16,
-    "sold": 76,
-    "rating": 5,
-    "image": "/images/asinan-mangga.jpg",
-    "shortDesc": "Asinan mangga segar dengan tambahan plum kiamboy & jeruk sonkit yang wangi asam manis.",
-    "description": "Varian premium asinan mangga dengan kuah bening kemerahan yang diperkaya rasa asam-asin-manis dari buah kiamboy dan perasan jeruk sonkit segar. Aromanya harum dan rasanya sangat menyegarkan.",
-    "options": [
-      "Sedang",
-      "Pedas Segar",
-      "Tanpa Cabai"
+    "id": "manisan-mangga-basah-klasik",
+    "name": "Manisan Mangga Basah Klasik",
+    "category": "Manisan Mangga",
+    "badge": "Favorit",
+    "price": 18000,
+    "rating": "4.8",
+    "sold": "210+ terjual",
+    "image": "/images/manisan-basah.jpg",
+    "description": "Potongan mangga kenyal manis segar dengan gula alami tanpa pengawet berlebih.",
+    "variants": [
+      "Original Manis",
+      "Pedas Manis"
     ]
   },
   {
-    "id": 5,
-    "name": "Mangga Harum Manis Segar (1 Kg)",
-    "category": "segar",
-    "categoryLabel": "Mangga Segar",
-    "badge": "Panen Segar",
-    "weight": "1 kg (2-3 buah)",
-    "price": 28000,
-    "originalPrice": 33000,
-    "stock": 35,
-    "sold": 124,
-    "rating": 4.9,
+    "id": "mangga-harum-manis-segar-1kg",
+    "name": "Mangga Harum Manis Segar (1kg)",
+    "category": "Mangga Segar",
+    "badge": "Segar",
+    "price": 28500,
+    "rating": "4.9",
+    "sold": "185+ terjual",
     "image": "/images/mangga-segar.jpg",
-    "shortDesc": "Mangga Harum Manis matang pohon pilihan, daging tebal, berserat halus, dan sangat manis.",
-    "description": "Dipetik langsung dari kebun mitra saat matang optimal. Daging buah kuning oranye tebal, aromanya wangi khas harum manis, dan rasanya manis legit. Cocok dimakan langsung atau dibuat jus segar.",
-    "options": [
+    "description": "Mangga pilihan matang pohon dengan aroma harum dan daging buah tebal.",
+    "variants": [
       "Matang Siap Santap",
-      "Mengkal (Tahan 3-4 Hari)"
+      "Setengah Matang"
     ]
   },
   {
-    "id": 6,
+    "id": "mangga-muda-segar-bumbu-rujak",
     "name": "Mangga Muda Segar + Bumbu Rujak",
-    "category": "segar",
-    "categoryLabel": "Mangga Segar",
-    "badge": "Segar Hari Ini",
-    "weight": "350 gram",
+    "category": "Mangga Segar",
+    "badge": "Segar",
     "price": 17000,
-    "originalPrice": 20000,
-    "stock": 21,
-    "sold": 110,
-    "rating": 4.8,
+    "rating": "4.8",
+    "sold": "140+ terjual",
     "image": "/images/mangga-muda-rujak.jpg",
-    "shortDesc": "Mangga muda kupas segar siap santap lengkap dengan sambal rujak gula aren kacang sangrai.",
-    "description": "Praktis tanpa perlu mengupas! Berisi potongan mangga muda mengkal yang renyah dan segar, dikemas higienis bersama cocolan bumbu rujak gula aren kental dengan kacang sangrai.",
-    "options": [
-      "Bumbu Tidak Pedas",
-      "Bumbu Pedas Sedang",
-      "Bumbu Ekstra Pedas"
+    "description": "Mangga muda renyah berpadu bumbu rujak gula merah kacang yang gurih pedas.",
+    "variants": [
+      "Bumbu Pedas Manis",
+      "Bumbu Sedang"
+    ]
+  },
+  {
+    "id": "manisan-mangga-kering-gula",
+    "name": "Manisan Mangga Kering Gula",
+    "category": "Manisan Mangga",
+    "badge": "Favorit",
+    "price": 19500,
+    "rating": "4.7",
+    "sold": "160+ terjual",
+    "image": "/images/manisan-kering.jpg",
+    "description": "Camilan manisan mangga kering praktis yang awet disimpan dan cocok untuk oleh-oleh.",
+    "variants": [
+      "Original Gula",
+      "Asam Manis"
+    ]
+  },
+  {
+    "id": "asinan-mangga-kombo-special",
+    "name": "Asinan Mangga Kombo Special",
+    "category": "Asinan Mangga",
+    "badge": "Terlaris",
+    "price": 25000,
+    "rating": "4.9",
+    "sold": "240+ terjual",
+    "image": "/images/asinan-mangga.jpg",
+    "description": "Porsi lebih puas dengan campuran buah segar dan kuah khas yang menyegarkan.",
+    "variants": [
+      "Sedang",
+      "Pedas"
     ]
   }
 ]
